@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrentIQ UPSC - AI-Powered Current Affairs Platform</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local Premium Design Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <!-- SIDEBAR NAVIGATION PANEL -->
+        <aside class="app-sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">IQ</div>
+                <div class="brand-title">CurrentIQ <span style="color: hsl(var(--gold)); font-size: 13px;">UPSC</span></div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="dashboard">
+                    <a><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+                </li>
+                <li class="menu-item" data-target="feed">
+                    <a><i class="fa-solid fa-newspaper"></i><span>Daily Feed</span></a>
+                </li>
+                <li class="menu-item" data-target="subjects">
+                    <a><i class="fa-solid fa-book-open"></i><span>Subject Hub</span></a>
+                </li>
+                <li class="menu-item" data-target="assistant">
+                    <a><i class="fa-solid fa-robot"></i><span>AI Assistant</span></a>
+                </li>
+                <li class="menu-item" data-target="flashcards">
+                    <a><i class="fa-solid fa-layer-group"></i><span>Revision Cards</span></a>
+                </li>
+                <li class="menu-item" data-target="export">
+                    <a><i class="fa-solid fa-file-pdf"></i><span>Export Centre</span></a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="pro-badge">
+                    <strong>PREMIUM MEMBER</strong>
+                    <span>Full AI Analysis & PYQs Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT WRAPPER -->
+        <div class="main-container">
+            
+            <!-- TOP STICKY HEADER -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="countdown-timer" id="countdown">
+                        <i class="fa-solid fa-hourglass-half"></i> UPSC Prelims Countdown: Loading...
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="stat-pills">
+                        <div class="stat-pill high" title="High relevance articles today" id="pill-high-count">
+                            <i class="fa-solid fa-fire"></i> High: 5
+                        </div>
+                        <div class="stat-pill med" title="Medium relevance articles today" id="pill-med-count">
+                            <i class="fa-solid fa-thumbtack"></i> Med: 12
+                        </div>
+                        <div class="stat-pill low" title="Low relevance articles today" id="pill-low-count">
+                            <i class="fa-solid fa-book-open-reader"></i> Low: 20
+                        </div>
+                    </div>
+                    
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme Light/Dark">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ACTIVE CONTENT VIEWPORT -->
+            <main class="content-frame">
+                
+                <!-- VIEW 1: DASHBOARD VIEW (DEFAULT) -->
+                <section id="view-dashboard" class="content-view active">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">Aspirant Intelligence Console</h2>
+                        <p class="panel-subtitle">Filter current affairs noise and focus on high-yield syllabus objectives.</p>
+                    </div>
+                    
+
+
+                    <!-- Pipeline Console & Gauges Area -->
+                    <div class="dashboard-middle-row">
+                        <!-- Pipeline Scraper Terminal -->
+                        <div class="glass-card scraper-terminal">
+                            <div class="scraper-header-bar">
+                                <h3 class="terminal-title">
+                                    <i class="fa-solid fa-terminal" style="color: hsl(var(--primary));"></i>
+                                    PIB & Govt RSS Scraper Pipeline
+                                </h3>
+                                <button class="btn-primary" id="btn-trigger-scraper">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i> Trigger Scraper
+                                </button>
+                            </div>
+                            <div class="terminal-screen" id="terminal-output">
+                                <div class="terminal-log-row">
+                                    <span class="terminal-time">[08:00:01]</span>
+                                    <span>SYSTEM READY. Awaiting pipeline scrape directive...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Syllabus Metric Gauges -->
+                        <div class="glass-card gauges-panel">
+                            <h3 class="terminal-title"><i class="fa-solid fa-gauge-high"></i> Revision Coverage</h3>
+                            <div class="gauges-grid">
+                                <div class="gauge-item">
+                                    <div class="gauge-circle">
+                                        <svg class="gauge-svg" width="48" height="48">
+                                            <circle class="gauge-bg" cx="24" cy="24" r="20" />
+                                            <circle class="gauge-fill" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="37.6" id="gauge-polity-fill" />
+                                        </svg>
+                                        <div class="gauge-percent" id="gauge-polity-text">70%</div>
+                                    </div>
+                                    <div class="gauge-details">
+                                        <h4>Polity</h4>
+                                        <span>GS Paper II</span>
+                                    </div>
+                                </div>
+
+                                <div class="gauge-item">
+                                    <div class="gauge-circle">
+                                        <svg class="gauge-svg" width="48" height="48">
+                                            <circle class="gauge-bg" cx="24" cy="24" r="20" />
+                                            <circle class="gauge-fill" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="50.2" id="gauge-economy-fill" />
+                                        </svg>
+                                        <div class="gauge-percent" id="gauge-economy-text">60%</div>
+                                    </div>
+                                    <div class="gauge-details">
+                                        <h4>Economy</h4>
+                                        <span>GS Paper III</span>
+                                    </div>
+                                </div>
+
+                                <div class="gauge-item">
+                                    <div class="gauge-circle">
+                                        <svg class="gauge-svg" width="48" height="48">
+                                            <circle class="gauge-bg" cx="24" cy="24" r="20" />
+                                            <circle class="gauge-fill" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="12.56" id="gauge-environment-fill" />
+                                        </svg>
+                                        <div class="gauge-percent" id="gauge-environment-text">90%</div>
+                                    </div>
+                                    <div class="gauge-details">
+                                        <h4>Environment</h4>
+                                        <span>GS Paper III</span>
+                                    </div>
+                                </div>
+
+                                <div class="gauge-item">
+                                    <div class="gauge-circle">
+                                        <svg class="gauge-svg" width="48" height="48">
+                                            <circle class="gauge-bg" cx="24" cy="24" r="20" />
+                                            <circle class="gauge-fill" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="62.8" id="gauge-ir-fill" stroke="var(--gold)" />
+                                        </svg>
+                                        <div class="gauge-percent" id="gauge-ir-text">50%</div>
+                                    </div>
+                                    <div class="gauge-details">
+                                        <h4>Relations</h4>
+                                        <span>GS Paper II</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlighted Recent Cards -->
+                    <div class="recent-articles-dashboard">
+                        <div class="panel-title-wrapper" style="margin-bottom: 16px;">
+                            <h3 class="terminal-title"><i class="fa-solid fa-star"></i> High-Relevance Highlights</h3>
+                        </div>
+                        <div class="articles-feed-container" id="dashboard-highlights-feed">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: DAILY FEED / ARTICLES VIEW -->
+                <section id="view-feed" class="content-view">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">Today's UPSC Current Intelligence</h2>
+                        <p class="panel-subtitle">Explore 60-second breakdowns, previous year mappings, and expected exam questions.</p>
+                    </div>
+
+                    <!-- Interactive Filters -->
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="feed-search" placeholder="Search keywords, subjects, syllabus codes...">
+                        </div>
+                        
+                        <!-- Sorting & Timeframe Selector Controls -->
+                        <div class="feed-controls-row" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; width: 100%;">
+                            <div class="timeframe-selector" style="display: flex; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 3px; border-radius: var(--radius-md);">
+                                <button class="timeframe-btn active" data-timeframe="daily" style="background: transparent; border: none; padding: 6px 12px; color: var(--text-secondary); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); font-weight:600; font-size:11px;">Daily Feed</button>
+                                <button class="timeframe-btn" data-timeframe="monthly" style="background: transparent; border: none; padding: 6px 12px; color: var(--text-secondary); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); font-weight:600; font-size:11px;">Monthly Digest</button>
+                                <button class="timeframe-btn" data-timeframe="yearly" style="background: transparent; border: none; padding: 6px 12px; color: var(--text-secondary); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); font-weight:600; font-size:11px;">Yearly Compilations</button>
+                            </div>
+                            
+                            <div class="sort-selector" style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary);">
+                                <i class="fa-solid fa-arrow-down-wide-narrow" style="color: hsl(var(--primary));"></i>
+                                <span style="font-weight:500;">Sort By:</span>
+                                <select id="feed-sort" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: 5px 10px; border-radius: var(--radius-sm); font-size:11px; font-weight:600; cursor: pointer; outline: none; transition: var(--transition);">
+                                    <option value="newest">Newest First</option>
+                                    <option value="importance">Highest Relevance</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="subject-pills">
+                            <span class="subject-pill active" data-subject="all">All Subjects</span>
+                            <span class="subject-pill" data-subject="polity">Polity</span>
+                            <span class="subject-pill" data-subject="economy">Economy</span>
+                            <span class="subject-pill" data-subject="geography">Geography</span>
+                            <span class="subject-pill" data-subject="environment">Environment</span>
+                            <span class="subject-pill" data-subject="snt">Science & Tech</span>
+                            <span class="subject-pill" data-subject="ir">Int. Relations</span>
+                            <span class="subject-pill" data-subject="agriculture">Agriculture</span>
+                            <span class="subject-pill" data-subject="bookmarks"><i class="fa-solid fa-star"></i> Bookmarked</span>
+                        </div>
+                    </div>
+
+                    <!-- Core Articles Feed Container -->
+                    <div class="articles-feed-container" id="main-articles-feed">
+                        <!-- Dynamic Cards Injected by JS -->
+                    </div>
+                </section>
+
+                <!-- VIEW 3: SUBJECT HUB VIEW -->
+                <section id="view-subjects" class="content-view">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">Syllabus-Based Learning Centre</h2>
+                        <p class="panel-subtitle">Access current affairs curated by GS Syllabus paper subjects.</p>
+                    </div>
+                    
+                    <div class="gauges-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 32px;">
+                        <!-- Custom Clickable Subject Hub Cards -->
+                        <div class="glass-card gauge-item" style="cursor:pointer;" onclick="app.selectSubjectFilter('polity')">
+                            <i class="fa-solid fa-building-columns" style="font-size: 24px; color: #818cf8;"></i>
+                            <div class="gauge-details">
+                                <h3 style="font-size: 16px;">GS Paper II: Polity</h3>
+                                <span>Constitution, Governance, Judiciary</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card gauge-item" style="cursor:pointer;" onclick="app.selectSubjectFilter('economy')">
+                            <i class="fa-solid fa-chart-line" style="font-size: 24px; color: #10b981;"></i>
+                            <div class="gauge-details">
+                                <h3 style="font-size: 16px;">GS Paper III: Economy</h3>
+                                <span>Finance, Infrastructure, Growth</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card gauge-item" style="cursor:pointer;" onclick="app.selectSubjectFilter('environment')">
+                            <i class="fa-solid fa-seedling" style="font-size: 24px; color: #f59e0b;"></i>
+                            <div class="gauge-details">
+                                <h3 style="font-size: 16px;">GS Paper III: Environment</h3>
+                                <span>Climate, Conventions, Ecology</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card gauge-item" style="cursor:pointer;" onclick="app.selectSubjectFilter('ir')">
+                            <i class="fa-solid fa-earth-americas" style="font-size: 24px; color: #f43f5e;"></i>
+                            <div class="gauge-details">
+                                <h3 style="font-size: 16px;">GS Paper II: Relations</h3>
+                                <span>Bilateral treaties, Institutions, Summits</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-title-wrapper" style="margin-bottom:16px;">
+                        <h3 class="terminal-title" id="subject-feed-title"><i class="fa-solid fa-filter"></i> polity Current Affairs</h3>
+                    </div>
+                    
+                    <div class="articles-feed-container" id="subject-hub-feed">
+                        <!-- Dynamically Injected Subject Cards -->
+                    </div>
+                </section>
+
+                <!-- VIEW 4: AI REVISION ASSISTANT -->
+                <section id="view-assistant" class="content-view">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">AI UPSC Revision Assistant</h2>
+                        <p class="panel-subtitle">Ask questions, request static links, clarify syllabus parameters, or query daily PIB reports.</p>
+                    </div>
+
+                    <div class="ai-assistant-container">
+                        <!-- Left pane quick prompts -->
+                        <div class="ai-left-prompts">
+                            <h3 class="prompts-title"><i class="fa-solid fa-lightbulb"></i> Rapid Shortcuts</h3>
+                            <div class="quick-prompts-list">
+                                <button class="quick-prompt-btn" data-query="List today's high priority current affairs.">
+                                    <i class="fa-solid fa-fire"></i> List high priority current affairs
+                                </button>
+                                <button class="quick-prompt-btn" data-query="Explain Green Hydrogen in simple terms for Mains GS Paper III.">
+                                    <i class="fa-solid fa-leaf"></i> Explain Green Hydrogen for GS Paper III
+                                </button>
+                                <button class="quick-prompt-btn" data-query="What is the significance of the Deep Ocean Mission and EEZ?">
+                                    <i class="fa-solid fa-water"></i> Deep Ocean Mission & EEZ links
+                                </button>
+                                <button class="quick-prompt-btn" data-query="Summarize all articles related to environmental laws.">
+                                    <i class="fa-solid fa-gavel"></i> Environmental laws summaries
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right pane chat window -->
+                        <div class="glass-card ai-chat-window">
+                            <div class="chat-history" id="chat-logs">
+                                <div class="chat-bubble assistant">
+                                    <strong>CurrentIQ AI Assistant:</strong><br>
+                                    Welcome Aspirant! I am your AI Revision Coach. You can ask me to explain complex schemes, list current affairs items in particular subjects, or quiz you on static topics mapped to active PIB feeds.
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input-bar">
+                                <i class="fa-solid fa-circle-chevron-right" style="color: hsl(var(--primary)); font-size:18px;"></i>
+                                <input type="text" id="chat-user-input" placeholder="Type a syllabus query... (e.g. 'Explain MSP parameters')">
+                                <button class="chat-send-btn" id="btn-chat-send">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: REVISION FLASHCARDS VIEW -->
+                <section id="view-flashcards" class="content-view">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">Rapid Revision Cards</h2>
+                        <p class="panel-subtitle">Flick active syllabus memory aids. Tap to flip and reveal core high-yield exam takeaways.</p>
+                    </div>
+
+                    <div class="flashcards-container">
+                        <!-- Progress Tracking -->
+                        <div class="flashcard-progress-bar">
+                            <div class="flashcard-progress-fill" id="flash-progress-fill"></div>
+                        </div>
+                        <div class="panel-subtitle" style="text-align: center; margin: 0;" id="flash-counter">
+                            Card 1 of 5
+                        </div>
+
+                        <!-- 3D Flippable Box -->
+                        <div class="flashcard-perspective">
+                            <div class="flashcard-inner" id="flashcard-box">
+                                <!-- Card Front Face -->
+                                <div class="flashcard-face front">
+                                    <span class="flashcard-subject" id="flash-front-subject">GS III - ENVIRONMENT</span>
+                                    <div class="flashcard-prompt-center" id="flash-front-prompt">
+                                        What is the core target of India's National Green Hydrogen Mission by 2030?
+                                    </div>
+                                    <div class="flashcard-tip">
+                                        <i class="fa-solid fa-circle-info"></i> Click card to reveal core syllabus takeaways
+                                    </div>
+                                </div>
+
+                                <!-- Card Back Face -->
+                                <div class="flashcard-face back">
+                                    <span class="flashcard-subject" id="flash-back-subject">GS III - ENVIRONMENT KEY ANSWER</span>
+                                    <div class="flashcard-answer-body" id="flash-back-answer">
+                                        • Production target: **5 Million Metric Tonnes (MMT)** of green hydrogen per annum by 2030.<br>
+                                        • Energy additions: ~**125 GW** of associated renewable power capacity.<br>
+                                        • Expected impact: Over ₹8 Lakh Crore in total investments, creation of 6 lakh clean tech jobs, and reduction of ₹1 Lakh Crore in fossil fuel imports.
+                                    </div>
+                                    <div class="flashcard-tip">
+                                        <i class="fa-solid fa-rotate-left"></i> Click to flip back
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flashcard-controls">
+                            <button class="btn-secondary" id="btn-flash-review" title="Flag this memory card for revision later">
+                                <i class="fa-solid fa-circle-xmark" style="color: hsl(var(--rose));"></i> Needs Review
+                            </button>
+                            <button class="btn-primary" id="btn-flash-gotit" title="Dismiss card, successfully committed to memory">
+                                <i class="fa-solid fa-circle-check" style="color: #a7f3d0;"></i> Got It! Next
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 6: PDF EXPORTER CENTRE -->
+                <section id="view-export" class="content-view">
+                    <div class="panel-title-wrapper">
+                        <h2 class="panel-title">UPSC Revision Export Engine</h2>
+                        <p class="panel-subtitle">Generate custom clean, distraction-free study books for active offline reading & printing.</p>
+                    </div>
+
+                    <div class="export-pane-grid">
+                        <!-- Left pane selection parameters -->
+                        <div class="export-options-list">
+                            <div class="glass-card export-option-card">
+                                <div class="export-option-details">
+                                    <h3>Compile Daily Bookmark Pack</h3>
+                                    <p>Assembles only your bookmarked high-yield articles into a clean study PDF.</p>
+                                </div>
+                                <button class="btn-primary" id="btn-compile-bookmarks">
+                                    <i class="fa-solid fa-file-invoice"></i> Compile Bookmarks
+                                </button>
+                            </div>
+
+                            <div class="glass-card export-option-card">
+                                <div class="export-option-details">
+                                    <h3>Generate Daily High-Relevance Briefing</h3>
+                                    <p>Compiles all "Very High" and "High" priority releases from the dashboard.</p>
+                                </div>
+                                <button class="btn-secondary" id="btn-compile-high">
+                                    <i class="fa-solid fa-print"></i> Generate Briefing
+                                </button>
+                            </div>
+
+                            <div class="glass-card export-option-card">
+                                <div class="export-option-details">
+                                    <h3>Export Flashcards Deck</h3>
+                                    <p>Converts all active revision flashcards into a printable study grid sheet.</p>
+                                </div>
+                                <button class="btn-secondary" id="btn-compile-flashcards">
+                                    <i class="fa-solid fa-download"></i> Print Flashcards
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right pane print-styled frame -->
+                        <div class="glass-card preview-container">
+                            <div class="scraper-header-bar" style="margin-bottom:12px;">
+                                <h3 class="terminal-title" style="font-size:14px;"><i class="fa-solid fa-eye"></i> Export Preview Document</h3>
+                                <button class="btn-secondary" style="padding: 4px 8px; font-size:11px;" id="btn-trigger-print">
+                                    <i class="fa-solid fa-print"></i> Print PDF
+                                </button>
+                            </div>
+                            
+                            <!-- Printable Preview Block -->
+                            <div class="pdf-print-preview-element" id="print-content">
+                                <div class="pdf-header">
+                                    <span class="pdf-title">CurrentIQ UPSC Study Pack</span>
+                                    <span>Generated: May 30, 2026</span>
+                                </div>
+                                <div id="print-body-content">
+                                    <div class="pdf-article-item">
+                                        <div class="pdf-article-title">National Green Hydrogen Mission - Comprehensive Summary</div>
+                                        <p><strong>UPSC SYLLABUS:</strong> GS III (Environment, Infrastructure & Renewable Energy)<br>
+                                        <strong>IMPORTANCE:</strong> Very High (9.2/10)<br><br>
+                                        <strong>KEY FACTS SUMMARY:</strong><br>
+                                        • Production of 5 MMT Green Hydrogen per annum by 2030.<br>
+                                        • Associated renewable power capacity additions of 125 GW.<br>
+                                        • Over ₹8,000,000,000 in investments creating sustainable ecosystem paths.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Master Application Engine -->
+    <script src="app.js"></script>
+</body>
+</html>

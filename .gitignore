@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# Playwright Test Outputs
+test-results/
+playwright-report/
+blob-report/
+playwright-log.txt
+
+# Python Scraper caches
+__pycache__/
+pipeline/__pycache__/
+data/
+scraped_feed.json
+
+# Local Environment parameters
+.env
+*.log
+.DS_Store
