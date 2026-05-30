@@ -450,9 +450,9 @@ const FLASHCARDS = [
 // 2. MASTER CONTROLLER CLASS
 class UPSCApp {
     constructor() {
-        this.articles = [...INITIAL_DATABASE];
-        this.bookmarks = JSON.parse(localStorage.getItem("upsc_bookmarks")) || [];
-        this.solvedQuizzes = JSON.parse(localStorage.getItem("upsc_solved_quizzes")) || {};
+        this.articles = [];
+        this.bookmarks = [];
+        this.solvedQuizzes = {};
         
         this.currentFlashcardIndex = 0;
         this.flashcardState = new Array(FLASHCARDS.length).fill(null); // 'gotit' or 'review'
@@ -466,7 +466,25 @@ class UPSCApp {
         this.init();
     }
     
-    init() {
+    async loadAllData() {
+        try {
+            // Load all articles
+            const articlesResponse = await fetch('/api/articles');
+            this.articles = await articlesResponse.json();
+
+            // Load bookmarked IDs
+            const bookmarksResponse = await fetch('/api/bookmarks');
+            this.bookmarks = await bookmarksResponse.json();
+
+            // Load solved quizzes
+            const solvedResponse = await fetch('/api/solved-quizzes');
+            this.solvedQuizzes = await solvedResponse.json();
+        } catch (error) {
+            console.error("Failed to load data from API server:", error);
+        }
+    }
+    
+    async init() {
         this.setupTheme();
         this.setupCountdown();
         this.setupNavigation();
@@ -475,6 +493,8 @@ class UPSCApp {
         this.setupFlashcards();
         this.setupExportCentre();
         this.setupFiltering();
+        
+        await this.loadAllData();
         
         this.renderDashboard();
         this.renderFeed();
@@ -939,23 +959,33 @@ class UPSCApp {
         
         // 2. Bookmark toggle
         const bookmarkBtn = card.querySelector('[data-action="bookmark"]');
-        bookmarkBtn.addEventListener("click", () => {
-            const index = this.bookmarks.indexOf(art.id);
-            if (index > -1) {
-                this.bookmarks.splice(index, 1);
-                bookmarkBtn.classList.remove("active");
-            } else {
-                this.bookmarks.push(art.id);
-                bookmarkBtn.classList.add("active");
+        bookmarkBtn.addEventListener("click", async () => {
+            try {
+                const response = await fetch('/api/bookmarks/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ articleId: art.id })
+                });
+                const data = await response.json();
+                
+                const index = this.bookmarks.indexOf(art.id);
+                if (data.bookmarked) {
+                    if (index === -1) this.bookmarks.push(art.id);
+                    bookmarkBtn.classList.add("active");
+                } else {
+                    if (index > -1) this.bookmarks.splice(index, 1);
+                    bookmarkBtn.classList.remove("active");
+                }
+                
+                // Re-render bookmark stat or lists if active view needs it
+                if (this.activeView === "feed") {
+                    const activeFilter = document.querySelector(".subject-pill.active").getAttribute("data-subject");
+                    if (activeFilter === "bookmarks") this.renderFeed();
+                }
+                this.renderDashboard();
+            } catch (error) {
+                console.error("Error toggling bookmark:", error);
             }
-            localStorage.setItem("upsc_bookmarks", JSON.stringify(this.bookmarks));
-            
-            // Re-render bookmark stat or lists if active view needs it
-            if (this.activeView === "feed") {
-                const activeFilter = document.querySelector(".subject-pill.active").getAttribute("data-subject");
-                if (activeFilter === "bookmarks") this.renderFeed();
-            }
-            this.renderDashboard();
         });
         
         // 3. MCQ Option click selection
@@ -963,13 +993,25 @@ class UPSCApp {
         const explPanel = card.querySelector(`#mcq-expl-${art.id}`);
         
         optionBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", async () => {
                 const chosenVal = btn.getAttribute("data-option");
                 const isCorrect = chosenVal === art.prelims.correctOption;
                 
-                // Save Solved state
-                this.solvedQuizzes[art.id] = { chosen: chosenVal, correct: isCorrect };
-                localStorage.setItem("upsc_solved_quizzes", JSON.stringify(this.solvedQuizzes));
+                try {
+                    await fetch('/api/solved-quizzes', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            articleId: art.id,
+                            chosen: chosenVal,
+                            isCorrect: isCorrect
+                        })
+                    });
+                    
+                    this.solvedQuizzes[art.id] = { chosen: chosenVal, correct: isCorrect };
+                } catch (error) {
+                    console.error("Error saving solved quiz:", error);
+                }
                 
                 // Apply correct/wrong visual classes
                 optionBtns.forEach(ob => {
@@ -1107,20 +1149,40 @@ class UPSCApp {
                     printLog("AI PROCESSING: Synthesizing summaries, PYQ matches, and Prelims quizzes via Gemini...", "info");
                 }, 3200);
                 
-                setTimeout(() => {
-                    // Inject dynamic IPEF & DPDP articles
-                    this.articles.unshift(DYNAMIC_PIB_ARTICLES[0], DYNAMIC_PIB_ARTICLES[1]);
-                    
-                    printLog("SUCCESS: Database expanded. Injected IPEF Supply Chain & DPDP Act updates!", "success");
-                    
-                    // Re-render UI views dynamically
-                    this.renderDashboard();
-                    this.renderFeed();
-                    this.renderSubjectHub();
-                    
-                    triggerBtn.removeAttribute("disabled");
-                    triggerBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Trigger Scraper';
-                    scrapeStage = 1;
+                setTimeout(async () => {
+                    try {
+                        // POST both dynamic articles to the API
+                        await fetch('/api/articles', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(DYNAMIC_PIB_ARTICLES[0])
+                        });
+                        await fetch('/api/articles', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(DYNAMIC_PIB_ARTICLES[1])
+                        });
+                        
+                        // Reload all articles from database
+                        const articlesResponse = await fetch('/api/articles');
+                        this.articles = await articlesResponse.json();
+                        
+                        printLog("SUCCESS: Database expanded. Injected IPEF Supply Chain & DPDP Act updates!", "success");
+                        
+                        // Re-render UI views dynamically
+                        this.renderDashboard();
+                        this.renderFeed();
+                        this.renderSubjectHub();
+                        
+                        triggerBtn.removeAttribute("disabled");
+                        triggerBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Trigger Scraper';
+                        scrapeStage = 1;
+                    } catch (error) {
+                        console.error("Error during scraper import:", error);
+                        printLog("ERROR: Failed to save scraped articles to database.", "error");
+                        triggerBtn.removeAttribute("disabled");
+                        triggerBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Trigger Scraper';
+                    }
                 }, 4000);
                 
             } else {

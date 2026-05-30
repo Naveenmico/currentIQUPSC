@@ -1,4 +1,17 @@
 {
+  "name": "currentiq-upsc",
+  "version": "1.0.0",
+  "description": "AI-Powered UPSC Current Affairs Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "npx playwright test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  },
   "devDependencies": {
     "@playwright/test": "^1.60.0"
   }

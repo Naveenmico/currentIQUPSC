@@ -11,8 +11,7 @@ playwright-log.txt
 # Python Scraper caches
 __pycache__/
 pipeline/__pycache__/
-data/
-scraped_feed.json
+database/currentiq.db
 
 # Local Environment parameters
 .env

@@ -22,6 +22,31 @@ import urllib.request
 import feedparser
 from bs4 import BeautifulSoup
 
+def load_dotenv():
+    # Attempt to load environment variables from .env file
+    paths = [
+        '.env', 
+        '../.env',
+        os.path.join(os.path.dirname(__file__), '.env'),
+        os.path.join(os.path.dirname(__file__), '../.env')
+    ]
+    for path in paths:
+        if os.path.exists(path):
+            try:
+                with open(path, 'r', encoding='utf-8') as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith('#') and '=' in line:
+                            key, val = line.split('=', 1)
+                            os.environ[key.strip()] = val.strip().strip('"').strip("'")
+                print(f"[ENV] Loaded configurations successfully from: '{path}'")
+                break
+            except Exception:
+                pass
+
+# Run dotenv loader immediately
+load_dotenv()
+
 # Try to import Gemini SDK (with standard grace fallback for simple testing)
 try:
     import google.generativeai as genai
@@ -335,14 +360,31 @@ def main():
         **upsc_insight
     }
     
-    # 4. Save/Export result to mock database update
-    output_path = "../data/scraped_feed.json"
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=4, ensure_ascii=False)
+    # 4. Upload curated article directly to the production API server
+    print("\n[SYNC] Uploading curated study note directly to production API server...")
+    try:
+        req = urllib.request.Request(
+            "http://localhost:8000/api/articles",
+            data=json.dumps(result).encode('utf-8'),
+            headers={'Content-Type': 'application/json'}
+        )
+        with urllib.request.urlopen(req, timeout=5) as response:
+            resp_body = response.read().decode('utf-8')
+            print(f"[PIPELINE SYNC SUCCESS] Article uploaded to API server successfully! Response: {resp_body}")
+    except Exception as e:
+        print(f"[PIPELINE SYNC WARNING] Failed to upload to API server: {e}", file=sys.stderr)
+        print("[PIPELINE SYNC WARNING] Ensure 'node server.js' is running on port 8000.", file=sys.stderr)
         
-    print(f"\n[EXPORT SUCCESS] Curated study note saved successfully to: '{output_path}'")
+        # Fallback: Save locally as backup
+        output_path = "database/scraped_feed_backup.json"
+        try:
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            with open(output_path, "w", encoding="utf-8") as f:
+                json.dump(result, f, indent=4, ensure_ascii=False)
+            print(f"[FALLBACK] Saved backup locally to: '{output_path}'")
+        except Exception as fe:
+            pass
+            
     print("===============================================")
 
 

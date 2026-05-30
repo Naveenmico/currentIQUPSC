@@ -17,6 +17,11 @@ const APP_URL = 'http://localhost:8000';
 
 test.describe('CurrentIQ UPSC Platform - Complete Usecase Test Suite', () => {
 
+  test.beforeEach(async ({ page }) => {
+    // Reset database to initial clean seed state before each test case
+    await page.request.post(`${APP_URL}/api/test/reset`);
+  });
+
   // Testcase 1: Initial Page Render and Dashboard Layout
   test('should boot successfully with dark mode default and active widgets', async ({ page }) => {
     await page.goto(APP_URL);
